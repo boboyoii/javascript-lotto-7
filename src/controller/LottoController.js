@@ -5,9 +5,13 @@ class LottoController {
   lottoMachine;
   lottos;
 
+  constructor() {
+    this.lottoMachine = new LottoMachine();
+  }
+
   async run() {
     const amount = await inputPurchaseAmount();
-    this.lottoMachine = new LottoMachine(amount);
+    this.lottoMachine.setCount(amount);
   }
 }
 

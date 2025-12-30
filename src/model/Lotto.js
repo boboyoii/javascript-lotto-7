@@ -15,6 +15,15 @@ class Lotto {
     validator.hasNotDuplication(numbers);
   }
 
+  winningCount(winning) {
+    const entire = [...winning, ...this.#numbers];
+    return entire.length - new Set(entire).size;
+  }
+
+  hasBonus(bonus) {
+    return this.#numbers.includes(bonus);
+  }
+
   toString() {
     return `[${this.#numbers.join(', ')}]`;
   }

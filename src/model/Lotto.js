@@ -12,6 +12,7 @@ class Lotto {
     validator.validLottoLength(numbers);
     validator.validLottoRange(numbers);
     validator.isPositiveInteger(numbers);
+    validator.hasNotDuplication(numbers);
   }
 
   toString() {

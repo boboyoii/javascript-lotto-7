@@ -14,8 +14,13 @@ const validator = {
       throw new Error(ERROR_MESSAGE.OUT_OF_RANGE_NUMBER);
   },
   isPositiveInteger(numbers) {
-    if (numbers.some((number) => Number.isInteger(Number(number))))
+    if (numbers.some((number) => !Number.isInteger(Number(number))))
       throw new Error(ERROR_MESSAGE.NOT_POSITIVE_INTEGER);
+  },
+  hasNotDuplication(numbers) {
+    const uniqueNumber = new Set(numbers);
+    if (uniqueNumber.size !== numbers.length)
+      throw new Error(ERROR_MESSAGE.HAS_DUPLICATION);
   },
 };
 

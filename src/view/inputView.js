@@ -6,5 +6,15 @@ export async function inputPurchaseAmount() {
 }
 
 export async function inputWinningNumber() {
-  return await Console.readLineAsync(PROGRESS_MESSAGE.INPUT_WINNING_NUMBERS);
+  const winningNumber = await Console.readLineAsync(
+    PROGRESS_MESSAGE.INPUT_WINNING_NUMBER
+  );
+  return winningNumber.split(',');
+}
+
+export async function inputBonusNumber() {
+  const bonusNumber = await Console.readLineAsync(
+    PROGRESS_MESSAGE.INPUT_BONUS_NUMBER
+  );
+  return Number(bonusNumber);
 }

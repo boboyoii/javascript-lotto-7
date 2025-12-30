@@ -1,11 +1,18 @@
 import Lotto from '../model/Lotto.js';
 import LottoMachine from '../model/LottoMachine.js';
-import { inputPurchaseAmount, inputWinningNumber } from '../view/inputView.js';
+import {
+  inputBonusNumber,
+  inputPurchaseAmount,
+  inputWinningNumber,
+} from '../view/inputView.js';
 import { lottosPrint } from '../view/outputView.js';
+import validator from '../utils/validator.js';
 
 class LottoController {
   lottoMachine;
   lottos;
+  winningNumbers;
+  bonusNumber;
 
   constructor() {
     this.lottoMachine = new LottoMachine();
@@ -19,8 +26,14 @@ class LottoController {
     const lottos = this.lottos.map((lotto) => lotto.toString());
     lottosPrint(lottos);
 
-    const winningNumbers = await inputWinningNumber();
-    const winningLotto = new Lotto(winningNumbers.split(','));
+    this.winningNumbers = await inputWinningNumber();
+    this.winningNumbers = new Lotto(this.winningNumbers);
+
+    this.bonusNumber = await inputBonusNumber();
+    validator.validBonusNumber(
+      this.bonusNumber,
+      this.winningNumbers.getNumbers()
+    );
   }
 }
 

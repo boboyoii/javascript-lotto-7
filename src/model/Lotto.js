@@ -5,7 +5,7 @@ class Lotto {
 
   constructor(numbers) {
     this.#validate(numbers);
-    this.#numbers = numbers;
+    this.#numbers = numbers.map(Number);
   }
 
   #validate(numbers) {
@@ -17,6 +17,10 @@ class Lotto {
 
   toString() {
     return `[${this.#numbers.join(', ')}]`;
+  }
+
+  getNumbers() {
+    return this.#numbers;
   }
 }
 

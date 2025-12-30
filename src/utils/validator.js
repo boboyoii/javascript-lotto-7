@@ -22,6 +22,11 @@ const validator = {
     if (uniqueNumber.size !== numbers.length)
       throw new Error(ERROR_MESSAGE.HAS_DUPLICATION);
   },
+  validBonusNumber(bonus, winning) {
+    validator.isPositiveInteger([bonus]);
+    validator.validLottoRange([bonus]);
+    if (winning.includes(bonus)) throw new Error(ERROR_MESSAGE.HAS_DUPLICATION);
+  },
 };
 
 export default validator;

@@ -9,6 +9,10 @@ const validator = {
     if (numbers.length !== 6)
       throw new Error(ERROR_MESSAGE.INVALID_LOTTO_LENGTH);
   },
+  validLottoRange(numbers) {
+    if (numbers.some((number) => Number(number) < 1 || Number(number) > 45))
+      throw new Error(ERROR_MESSAGE.OUT_OF_RANGE_NUMBER);
+  },
 };
 
 export default validator;

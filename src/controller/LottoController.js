@@ -5,7 +5,7 @@ import {
   inputPurchaseAmount,
   inputWinningNumber,
 } from '../view/inputView.js';
-import { lottosPrint } from '../view/outputView.js';
+import { lottosPrint, winningStatPrint } from '../view/outputView.js';
 import validator from '../utils/validator.js';
 
 class LottoController {
@@ -31,6 +31,7 @@ class LottoController {
     validator.validBonusNumber(bonusNumber, winningLotto.getNumbers());
 
     const winningStat = this.calculateWinningStat(winningLotto, bonusNumber);
+    winningStatPrint(winningStat);
   }
 
   calculateWinningStat(winning, bonus) {

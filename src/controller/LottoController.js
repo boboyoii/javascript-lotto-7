@@ -5,7 +5,11 @@ import {
   inputPurchaseAmount,
   inputWinningNumber,
 } from '../view/inputView.js';
-import { lottosPrint, winningStatPrint } from '../view/outputView.js';
+import {
+  lottosPrint,
+  rateOfReturnPrint,
+  winningStatPrint,
+} from '../view/outputView.js';
 import validator from '../utils/validator.js';
 
 class LottoController {
@@ -32,6 +36,8 @@ class LottoController {
 
     const winningStat = this.calculateWinningStat(winningLotto, bonusNumber);
     winningStatPrint(winningStat);
+
+    const rateOfReturn = this.calculateRateOfReturn(winningStat);
   }
 
   calculateWinningStat(winning, bonus) {
@@ -48,6 +54,14 @@ class LottoController {
     }
 
     return winningStat;
+  }
+
+  calculateRateOfReturn(winningStat) {
+    const prize = [2000000000, 30000000, 1500000, 50000, 5000];
+    let totalPrize = 0;
+    winningStat.forEach((count, rank) => (totalPrize += count * prize[rank]));
+
+    return (totalPrize / this.lottoMachine.getAmount()) * 100;
   }
 }
 

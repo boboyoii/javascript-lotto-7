@@ -10,6 +10,10 @@ class LottoMachine {
     this.count = Number(amount) / 1000;
   }
 
+  getAmount() {
+    return this.count * 1000;
+  }
+
   issue() {
     const tickets = [];
     for (let i = 0; i < this.count; i++) {

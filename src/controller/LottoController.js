@@ -1,5 +1,6 @@
 import LottoMachine from '../model/LottoMachine.js';
 import { inputPurchaseAmount } from '../view/inputView.js';
+import { lottosPrint } from '../view/outputView.js';
 
 class LottoController {
   lottoMachine;
@@ -12,6 +13,7 @@ class LottoController {
   async run() {
     const amount = await inputPurchaseAmount();
     this.lottoMachine.setCount(amount);
+    this.lottos = this.lottoMachine.issue();
   }
 }
 

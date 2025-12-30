@@ -11,6 +11,7 @@ import {
   winningStatPrint,
 } from '../view/outputView.js';
 import validator from '../utils/validator.js';
+import retry from '../utils/retry.js';
 
 class LottoController {
   lottoMachine;
@@ -21,18 +22,13 @@ class LottoController {
   }
 
   async run() {
-    const amount = await inputPurchaseAmount();
-    this.lottoMachine.setCount(amount);
+    await retry(() => this.#inputAmount());
+
     this.lottos = this.lottoMachine.issue();
+    lottosPrint(this.lottos.map((lotto) => lotto.toString()));
 
-    const lottos = this.lottos.map((lotto) => lotto.toString());
-    lottosPrint(lottos);
-
-    const winningNumbers = await inputWinningNumber();
-    const winningLotto = new Lotto(winningNumbers);
-
-    const bonusNumber = await inputBonusNumber();
-    validator.validBonusNumber(bonusNumber, winningLotto.getNumbers());
+    const winningLotto = await retry(() => this.#inputWinningNumber());
+    const bonusNumber = await retry(() => this.#inputBonusNumber(winningLotto));
 
     const winningStat = this.calculateWinningStat(winningLotto, bonusNumber);
     winningStatPrint(winningStat);
@@ -44,6 +40,23 @@ class LottoController {
         maximumFractionDigits: 1,
       })
     );
+  }
+
+  async #inputAmount() {
+    const amount = await inputPurchaseAmount();
+    this.lottoMachine.setCount(amount);
+  }
+
+  async #inputWinningNumber() {
+    const winningNumbers = await inputWinningNumber();
+    return new Lotto(winningNumbers);
+  }
+
+  async #inputBonusNumber(winningLotto) {
+    const bonusNumber = await inputBonusNumber();
+    validator.validBonusNumber(bonusNumber, winningLotto.getNumbers());
+
+    return bonusNumber;
   }
 
   calculateWinningStat(winning, bonus) {

@@ -1,8 +1,14 @@
-import { inputPurchaseAmount } from './view/inputView.js';
+import LottoController from './controller/LottoController.js';
 
 class App {
+  lottoController;
+
+  constructor() {
+    this.lottoController = new LottoController();
+  }
+
   async run() {
-    const purchaseAmount = await inputPurchaseAmount();
+    await this.lottoController.run();
   }
 }
 

@@ -2,6 +2,7 @@ export const PROGRESS_MESSAGE = Object.freeze({
   INPUT_PURCHASE_AMOUNT: '구입금액을 입력해 주세요.\n',
   INPUT_WINNING_NUMBER: '당첨 번호를 입력해 주세요.\n',
   INPUT_BONUS_NUMBER: '\n보너스 번호를 입력해 주세요.\n',
+  PURCHASE_AMOUNT_OUTPUT: (amount) => `\n${amount}개를 구매했습니다.`,
   WINNING_STAT_OUPUT: (winningStat) =>
     `\n당첨 통계
 ---
@@ -10,6 +11,7 @@ export const PROGRESS_MESSAGE = Object.freeze({
 5개 일치 (1,500,000원) - ${winningStat[2]}개
 5개 일치, 보너스 볼 일치 (30,000,000원) - ${winningStat[1]}개
 6개 일치 (2,000,000,000원) - ${winningStat[0]}개\n`,
+  RATE_OF_RETURN_OUTPUT: (ratio) => `총 수익률은 ${ratio}%입니다.`,
 });
 
 export const ERROR_MESSAGE = Object.freeze({

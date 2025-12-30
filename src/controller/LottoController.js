@@ -38,6 +38,12 @@ class LottoController {
     winningStatPrint(winningStat);
 
     const rateOfReturn = this.calculateRateOfReturn(winningStat);
+    rateOfReturnPrint(
+      rateOfReturn.toLocaleString('ko-KR', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      })
+    );
   }
 
   calculateWinningStat(winning, bonus) {

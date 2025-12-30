@@ -13,6 +13,10 @@ const validator = {
     if (numbers.some((number) => Number(number) < 1 || Number(number) > 45))
       throw new Error(ERROR_MESSAGE.OUT_OF_RANGE_NUMBER);
   },
+  isPositiveInteger(numbers) {
+    if (numbers.some((number) => Number.isInteger(Number(number))))
+      throw new Error(ERROR_MESSAGE.NOT_POSITIVE_INTEGER);
+  },
 };
 
 export default validator;

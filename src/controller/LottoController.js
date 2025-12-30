@@ -14,6 +14,9 @@ class LottoController {
     const amount = await inputPurchaseAmount();
     this.lottoMachine.setCount(amount);
     this.lottos = this.lottoMachine.issue();
+
+    const lottos = this.lottos.map((lotto) => lotto.toString());
+    lottosPrint(lottos);
   }
 }
 
